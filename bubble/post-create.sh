@@ -4,6 +4,7 @@ set -euo pipefail
 
 MOUNT_DIRS=(
     $HOME/.dotnet
+    $HOME/.omp
     $HOME/.nuget
     "/commandhistory"
     "/mnt/mise-data"
