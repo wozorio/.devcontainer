@@ -1,4 +1,5 @@
 [tools]
+azure-cli = "2.93.0"
 dotnet = "10.0.404"
 "dotnet:csharpier" = "1.4.0"
 "github:can1357/oh-my-pi" = "19.4.0"
@@ -7,6 +8,7 @@ kubectl = "1.37.2"
 node = "26.13.1"
 "npm:pyright" = "1.1.414"
 packer = "1.16.2"
+pulumi = "3.278.0"
 python = "3.12.16"
 shfmt = "3.14.1"
 sops = "3.13.3"
