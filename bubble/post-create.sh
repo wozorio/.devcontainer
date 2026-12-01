@@ -17,7 +17,7 @@ for DIR in "${MOUNT_DIRS[@]}"; do
 done
 
 touch /commandhistory/.zsh_history
-rm -f $HOME/.zsh_history && ln -s /commandhistory/.zsh_history ~/.zsh_history
+rm -f $HOME/.zsh_history && ln -sf /commandhistory/.zsh_history ~/.zsh_history
 
 mise trust
 mise install -y
