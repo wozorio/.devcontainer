@@ -3,7 +3,9 @@
 set -euo pipefail
 
 MOUNT_DIRS=(
+    $HOME/.azure
     $HOME/.dotnet
+    $HOME/.kube
     $HOME/.omp
     $HOME/.nuget
     "/commandhistory"

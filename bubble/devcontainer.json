@@ -26,7 +26,9 @@
     "source=mise-data-${devcontainerId},target=/mnt/mise-data,type=volume",
     "source=nuget-cache,target=/home/vscode/.nuget,type=volume",
     "source=oh-my-pi,target=/home/vscode/.omp,type=volume",
-    "source=zsh-history,target=/commandhistory,type=volume"
+    "source=zsh-history,target=/commandhistory,type=volume",
+    "source=azure-config-${devcontainerId},target=/home/vscode/.azure,type=volume",
+    "source=kube-config-${devcontainerId},target=/home/vscode/.kube,type=volume"
   ],
   "postCreateCommand": [".devcontainer/bubble/post-create.sh"],
   "waitFor": "postCreateCommand",
