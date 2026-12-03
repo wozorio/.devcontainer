@@ -13,22 +13,17 @@
     "ghcr.io/microsoft/codespace-features/artifacts-helper": {}
   },
   "containerEnv": {
-    "MISE_GLOBAL_CONFIG_FILE": "${containerWorkspaceFolder}/.devcontainer/bubble/mise.toml",
-    "MISE_DATA_DIR": "/mnt/mise-data"
+    "MISE_GLOBAL_CONFIG_FILE": "${containerWorkspaceFolder}/.devcontainer/bubble/mise.toml"
   },
   "remoteEnv": {
-    "PATH": "/mnt/mise-data/shims:${containerEnv:PATH}"
+    "PATH": "/home/vscode/.local/share/mise/shims:${containerEnv:PATH}"
   },
-  "initializeCommand": "mkdir -p $HOME/.agents/skills && exit 0",
+  "initializeCommand": "mkdir -p $HOME/.agents/skills",
   "mounts": [
-    "source=${localEnv:HOME}/.agents/skills,target=/home/vscode/.agents/skills,type=bind,consistency=cached",
-    "source=dotnet-tools-${devcontainerId},target=/home/vscode/.dotnet/tools,type=volume",
-    "source=mise-data-${devcontainerId},target=/mnt/mise-data,type=volume",
-    "source=nuget-cache,target=/home/vscode/.nuget,type=volume",
-    "source=oh-my-pi,target=/home/vscode/.omp,type=volume",
-    "source=zsh-history,target=/commandhistory,type=volume",
-    "source=azure-config-${devcontainerId},target=/home/vscode/.azure,type=volume",
-    "source=kube-config-${devcontainerId},target=/home/vscode/.kube,type=volume"
+    "source=home-${devcontainerId},target=/home/vscode,type=volume",
+    "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.gitalias,target=/home/vscode/.gitalias,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.agents/skills,target=/home/vscode/.agents/skills,type=bind,consistency=cached"
   ],
   "postCreateCommand": [".devcontainer/bubble/post-create.sh"],
   "waitFor": "postCreateCommand",
