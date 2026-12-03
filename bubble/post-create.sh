@@ -17,9 +17,9 @@ for DIR in "${MOUNT_DIRS[@]}"; do
 done
 
 touch /commandhistory/.zsh_history
-rm -f $HOME/.zsh_history && ln -sf /commandhistory/.zsh_history ~/.zsh_history
+rm -f $HOME/.zsh_history && ln -sf /commandhistory/.zsh_history $HOME/.zsh_history
+
+echo 'eval "$(mise activate zsh)"' >>$HOME/.zshrc
 
 mise trust
 mise install -y
-
-exit 0
