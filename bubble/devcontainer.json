@@ -10,6 +10,9 @@
       "ohMyZshTheme": "robbyrussell"
     },
     "ghcr.io/devcontainers-extra/features/mise:1": {},
+    "ghcr.io/devcontainers/features/dotnet:2": {
+      "version": "10.0.404"
+    },
     "ghcr.io/microsoft/codespace-features/artifacts-helper": {}
   },
   "containerEnv": {
@@ -41,7 +44,6 @@
         "ms-azure-devops.azure-pipelines",
         "ms-azuretools.vscode-containers",
         "ms-dotnettools.csdevkit",
-        "ms-dotnettools.csharp",
         "ms-dotnettools.vscode-dotnet-runtime",
         "ms-kubernetes-tools.vscode-kubernetes-tools",
         "ms-python.debugpy",
