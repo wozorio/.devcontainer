@@ -77,8 +77,8 @@
         "vs-kubernetes": {
           "vs-kubernetes.crd-code-completion": "disabled"
         },
-        "vscode-kubernetes.kubectl-path": "/mnt/mise-data/shims/kubectl",
-        "vscode-kubernetes.helm-path": "/mnt/mise-data/shims/helm",
+        "vscode-kubernetes.kubectl-path": "/home/vscode/.local/share/mise/shims/kubectl",
+        "vscode-kubernetes.helm-path": "/home/vscode/.local/share/mise/shims/helm",
 
         // C# (.NET)
         "[csharp]": {
