@@ -3,30 +3,32 @@
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu26.04",
   "runArgs": ["--hostname", "bubble"],
   "features": {
-    "ghcr.io/devcontainers/features/common-utils:2": {
+    "ghcr.io/devcontainers/features/common-utils:latest": {
       "installZsh": true,
       "configureZshAsDefaultShell": true,
       "installOhMyZsh": true,
       "ohMyZshTheme": "robbyrussell"
     },
-    "ghcr.io/devcontainers-extra/features/mise:1": {},
-    "ghcr.io/devcontainers/features/dotnet:2": {
-      "version": "10.0.404"
-    },
-    "ghcr.io/microsoft/codespace-features/artifacts-helper": {}
+    "ghcr.io/devcontainers-extra/features/mise:latest": {},
+    "ghcr.io/microsoft/codespace-features/artifacts-helper:latest": {}
   },
   "containerEnv": {
-    "MISE_GLOBAL_CONFIG_FILE": "${containerWorkspaceFolder}/.devcontainer/bubble/mise.toml"
+    "MISE_GLOBAL_CONFIG_FILE": "${containerWorkspaceFolder}/.devcontainer/bubble/mise.toml",
+    "MISE_DATA_DIR": "/home/vscode/.mise"
   },
   "remoteEnv": {
-    "PATH": "/home/vscode/.local/share/mise/shims:${containerEnv:PATH}"
+    "PATH": "/home/vscode/.mise/shims:${containerEnv:PATH}"
   },
   "initializeCommand": "mkdir -p $HOME/.agents/skills",
   "mounts": [
-    "source=home-${devcontainerId},target=/home/vscode,type=volume",
-    "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,consistency=cached",
-    "source=${localEnv:HOME}/.gitalias,target=/home/vscode/.gitalias,type=bind,consistency=cached",
-    "source=${localEnv:HOME}/.agents/skills,target=/home/vscode/.agents/skills,type=bind,consistency=cached"
+    "source=zsh-history,target=/commandhistory,type=volume",
+    "source=mise-${devcontainerId},target=/home/vscode/.mise,type=volume",
+    "source=oh-my-pi,target=/home/vscode/.omp,type=volume",
+    "source=azure-config-${devcontainerId},target=/home/vscode/.azure,type=volume",
+    "source=kube-config-${devcontainerId},target=/home/vscode/.kube,type=volume",
+    "source=dotnet-tools-${devcontainerId},target=/home/vscode/.dotnet/tools,type=volume",
+    "source=nuget-cache,target=/home/vscode/.nuget/packages,type=volume",
+    "source=${localEnv:HOME}/.agents/skills,target=/home/vscode/.agents/skills,type=bind"
   ],
   "postCreateCommand": [".devcontainer/bubble/post-create.sh"],
   "waitFor": "postCreateCommand",
@@ -35,16 +37,14 @@
       "extensions": [
         "astral-sh.ty",
         "charliermarsh.ruff",
-        "csharpier.csharpier-vscode",
         "emeraldwalk.runonsave",
         "esbenp.prettier-vscode",
         "hashicorp.hcl",
         "hashicorp.terraform",
+        "JakubKozera.csharp-dev-tools",
         "mkhl.shfmt",
         "ms-azure-devops.azure-pipelines",
         "ms-azuretools.vscode-containers",
-        "ms-dotnettools.csdevkit",
-        "ms-dotnettools.vscode-dotnet-runtime",
         "ms-kubernetes-tools.vscode-kubernetes-tools",
         "ms-python.debugpy",
         "ms-python.python",
@@ -77,13 +77,13 @@
         "vs-kubernetes": {
           "vs-kubernetes.crd-code-completion": "disabled"
         },
-        "vscode-kubernetes.kubectl-path": "/home/vscode/.local/share/mise/shims/kubectl",
-        "vscode-kubernetes.helm-path": "/home/vscode/.local/share/mise/shims/helm",
+        "vscode-kubernetes.kubectl-path": "/home/vscode/.mise/shims/kubectl",
+        "vscode-kubernetes.helm-path": "/home/vscode/.mise/shims/helm",
 
         // C# (.NET)
         "[csharp]": {
-          "editor.defaultFormatter": "csharpier.csharpier-vscode",
-          "editor.tabSize": 4
+          "editor.tabSize": 4,
+          "editor.defaultFormatter": "JakubKozera.csharp-dev-tools"
         },
 
         // Docker
