@@ -54,6 +54,9 @@
         "redhat.vscode-yaml"
       ],
       "settings": {
+        "redhat.telemetry.enabled": false,
+        "csharp-dev-tools.homepage.enabled": false,
+
         // Editor
         "editor.tabSize": 2,
         "editor.detectIndentation": false,
@@ -66,8 +69,6 @@
         "files.insertFinalNewline": true,
         "files.trimFinalNewlines": true,
         "files.trimTrailingWhitespace": true,
-
-        "redhat.telemetry.enabled": false,
 
         // Prettier
         "prettier.tabWidth": 2,
