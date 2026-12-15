@@ -3,14 +3,14 @@
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu26.04",
   "runArgs": ["--hostname", "bubble"],
   "features": {
-    "ghcr.io/devcontainers/features/common-utils:latest": {
+    "ghcr.io/devcontainers/features/common-utils": {
       "installZsh": true,
       "configureZshAsDefaultShell": true,
       "installOhMyZsh": true,
       "ohMyZshTheme": "robbyrussell"
     },
-    "ghcr.io/devcontainers-extra/features/mise:latest": {},
-    "ghcr.io/microsoft/codespace-features/artifacts-helper:latest": {}
+    "ghcr.io/devcontainers-extra/features/mise": {},
+    "ghcr.io/microsoft/codespace-features/artifacts-helper": {}
   },
   "containerEnv": {
     "MISE_GLOBAL_CONFIG_FILE": "${containerWorkspaceFolder}/.devcontainer/bubble/mise.toml",
