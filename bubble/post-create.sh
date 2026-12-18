@@ -6,8 +6,6 @@ MOUNT_DIRS=(
     "/commandhistory"
     $HOME/.mise
     $HOME/.omp
-    $HOME/.azure
-    $HOME/.kube
     $HOME/.dotnet
     $HOME/.nuget
 )
