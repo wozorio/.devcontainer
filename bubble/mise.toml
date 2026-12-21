@@ -20,5 +20,6 @@ terraform = "1.17.3"
 uv = "0.13.17"
 
 [env]
-DOTNET_ROOT = "/home/vscode/.mise/dotnet-root"
 _.path = ["{{ env.HOME }}/.dotnet/tools"]
+DOTNET_ROOT = "/home/vscode/.mise/dotnet-root"
+OLLAMA_BASE_URL="http://host.containers.internal:11434"
