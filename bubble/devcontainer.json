@@ -23,9 +23,9 @@
   "mounts": [
     "source=zsh-history,target=/commandhistory,type=volume",
     "source=mise-${devcontainerId},target=/home/vscode/.mise,type=volume",
-    "source=oh-my-pi,target=/home/vscode/.omp,type=volume",
     "source=dotnet-tools-${devcontainerId},target=/home/vscode/.dotnet/tools,type=volume",
     "source=nuget-cache,target=/home/vscode/.nuget/packages,type=volume",
+    "source=${localWorkspaceFolder}/.devcontainer/bubble/models.json,target=/home/vscode/.pi/agent/models.json,type=bind",
     "source=${localEnv:HOME}/.agents/skills,target=/home/vscode/.agents/skills,type=bind"
   ],
   "postCreateCommand": [".devcontainer/bubble/post-create.sh"],
