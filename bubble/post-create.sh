@@ -21,3 +21,5 @@ echo 'eval "$(mise activate zsh)"' >>$HOME/.zshrc
 
 mise trust
 mise install -y
+
+echo 'eval "$(fzf --zsh)"' >>$HOME/.zshrc
